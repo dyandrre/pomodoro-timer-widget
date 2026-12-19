@@ -8,9 +8,11 @@ const controlsButtons = document.querySelector(".controls");
 const settingsForm = document.forms.settingsForm;
 const cancelFormButton = document.querySelector("#cancel-button");
 const sound = document.querySelector("#sound");
+const fields = document.querySelectorAll("input");
+
 sound.volume = 1;
 
-const timeToCount = {
+const timeToCount = JSON.parse(localStorage.getItem("timeToCount")) ?? {
   workTime: 25 * 1000 * 60,
   restTime: 5 * 1000 * 60,
   longRestTime: 15 * 1000 * 60,
@@ -128,6 +130,17 @@ settingsButton.addEventListener("click", () => {
   timerLabel.classList.toggle("hide");
   settingsForm.classList.toggle("hide");
   settingsButton.classList.toggle("hide");
+  fields.forEach((field) => {
+    Object.entries(timeToCount).forEach((elem) => {
+      if (elem[0] === field.id) {
+        if (elem[0] === "repetition") {
+          field.value = elem[1];
+          return;
+        }
+        field.value = elem[1] / 60 / 1000;
+      }
+    });
+  });
 });
 
 settingsForm.addEventListener("submit", (e) => {
@@ -139,6 +152,8 @@ settingsForm.addEventListener("submit", (e) => {
   timeToCount.restTime = dataTime.restTime * 60 * 1000;
   timeToCount.longRestTime = dataTime.longRestTime * 60 * 1000;
   timeToCount.repetition = Number(dataTime.repetition);
+
+  localStorage.setItem("timeToCount", JSON.stringify(timeToCount));
 
   timerCycle = updateTimerCycle(timeToCount);
   timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
