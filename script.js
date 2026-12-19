@@ -7,6 +7,8 @@ const timerLabel = document.querySelector(".timer");
 const controlsButtons = document.querySelector(".controls");
 const settingsForm = document.forms.settingsForm;
 const cancelFormButton = document.querySelector("#cancel-button");
+const sound = document.querySelector("#sound");
+sound.volume = 1;
 
 const timeToCount = {
   workTime: 25 * 1000 * 60,
@@ -76,6 +78,8 @@ function startTimer() {
       isRunning = false;
       pausedRemainingMs = null;
 
+      sound.play();
+
       currentTimerType = (currentTimerType + 1) % timerCycle.length;
       timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
       setButtonsState(false);
@@ -143,6 +147,15 @@ settingsForm.addEventListener("submit", (e) => {
   timerLabel.classList.toggle("hide");
   settingsForm.classList.toggle("hide");
   settingsButton.classList.toggle("hide");
+
+  if (isRunning) {
+    stopInterval();
+    isRunning = false;
+    pausedRemainingMs = null;
+
+    timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
+    setButtonsState(false);
+  }
 });
 
 cancelFormButton.addEventListener("click", () => {
