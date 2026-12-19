@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="pomodoro-timer">
+      <span class="timer hide"></span>
+
+      <div class="controls hide">
+        <button class="restart-button">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <g clip-path="url(#clip0_429_11071)">
+                <path
+                  d="M12 2.99982C16.9706 2.99982 21 7.02925 21 11.9998C21 16.9704 16.9706 20.9998 12 20.9998C7.02944 20.9998 3 16.9704 3 11.9998C3 9.17255 4.30367 6.64977 6.34267 4.99982"
+                  stroke="#a333ff"
+                  stroke-width="1.8719999999999999"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+                <path
+                  d="M3 4.49982H7V8.49982"
+                  stroke="#a333ff"
+                  stroke-width="1.8719999999999999"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </g>
+              <defs>
+                <clipPath id="clip0_429_11071">
+                  <rect width="24" height="24" fill="white"></rect>
+                </clipPath>
+              </defs>
+            </g>
+          </svg>
+        </button>
+        <button class="play-button show">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <path
+                d="M16.6582 9.28638C18.098 10.1862 18.8178 10.6361 19.0647 11.2122C19.2803 11.7152 19.2803 12.2847 19.0647 12.7878C18.8178 13.3638 18.098 13.8137 16.6582 14.7136L9.896 18.94C8.29805 19.9387 7.49907 20.4381 6.83973 20.385C6.26501 20.3388 5.73818 20.0469 5.3944 19.584C5 19.053 5 18.1108 5 16.2264V7.77357C5 5.88919 5 4.94701 5.3944 4.41598C5.73818 3.9531 6.26501 3.66111 6.83973 3.6149C7.49907 3.5619 8.29805 4.06126 9.896 5.05998L16.6582 9.28638Z"
+                stroke="#a333ff"
+                stroke-width="2.16"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </button>
+        <button class="pause-button">
+          <svg
+            viewBox="-0.5 0 25 25"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <path
+                d="M10 6.42004C10 4.76319 8.65685 3.42004 7 3.42004C5.34315 3.42004 4 4.76319 4 6.42004V18.42C4 20.0769 5.34315 21.42 7 21.42C8.65685 21.42 10 20.0769 10 18.42V6.42004Z"
+                stroke="#a333ff"
+                stroke-width="2.075"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+              <path
+                d="M20 6.42004C20 4.76319 18.6569 3.42004 17 3.42004C15.3431 3.42004 14 4.76319 14 6.42004V18.42C14 20.0769 15.3431 21.42 17 21.42C18.6569 21.42 20 20.0769 20 18.42V6.42004Z"
+                stroke="#a333ff"
+                stroke-width="2.075"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </g>
+          </svg>
+        </button>
+        <button class="skip-button">
+          <svg
+            viewBox="0 0 16 16"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+          >
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g
+              id="SVGRepo_tracerCarrier"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></g>
+            <g id="SVGRepo_iconCarrier">
+              <g fill="#a333ff">
+                <path
+                  fill-rule="evenodd"
+                  d="M4.76 2.5C3.6 1.682 2 2.51 2 3.93v8.14c0 1.419 1.6 2.248 2.76 1.43l5.765-4.07a1.75 1.75 0 000-2.86L4.76 2.5zM3.5 3.93a.25.25 0 01.394-.204l5.766 4.07a.25.25 0 010 .408l-5.766 4.07a.25.25 0 01-.394-.204V3.93z"
+                  clip-rule="evenodd"
+                ></path>
+                <path d="M14 3a.75.75 0 00-1.5 0v10a.75.75 0 001.5 0V3z"></path>
+              </g>
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <form action="" id="settings" class="settings-form">
+        <label for="work-time">Кількість хвилин для </label>
+      </form>
+
+      <button class="settings-button">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="icon"
+          style="vertical-align: middle; fill: currentcolor; overflow: hidden"
+          version="1.1"
+          viewBox="0 0 1024 1024"
+          fill="#a333ff"
+          stroke="#a333ff"
+          stroke-width="25.6"
+          color="rgb(163, 51, 255)"
+        >
+          <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+          <g
+            id="SVGRepo_tracerCarrier"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></g>
+          <g id="SVGRepo_iconCarrier">
+            <path
+              d="M629.333333 512a117.333333 117.333333 0 1 0-234.666666 0 117.333333 117.333333 0 0 0 234.666666 0z m64 0a181.333333 181.333333 0 1 1-362.666666 0 181.333333 181.333333 0 0 1 362.666666 0z"
+              fill="#a333ff"
+            ></path>
+            <path
+              d="M906.666667 512c0-10.112-2.56-20.992-10.026667-37.461333-7.808-17.109333-19.754667-37.802667-37.248-68.010667l-82.090667-141.44c-17.450667-30.08-29.397333-50.602667-40.32-65.834667-10.581333-14.634667-18.773333-22.229333-27.52-27.306666-8.789333-5.034667-19.456-8.32-37.461333-10.069334-18.688-1.834667-42.538667-1.877333-77.354667-1.877333h-165.290666c-34.816 0-58.666667 0-77.354667 1.877333-18.005333 1.749333-28.672 5.034667-37.461333 10.069334-8.789333 5.077333-16.938667 12.672-27.477334 27.306666-10.965333 15.232-22.912 35.754667-40.362666 65.834667L164.608 406.528c-17.493333 30.208-29.44 50.901333-37.248 68.010667-7.466667 16.469333-10.026667 27.349333-10.026667 37.461333s2.56 20.992 10.026667 37.461333c7.808 17.109333 19.754667 37.802667 37.248 68.010667l82.090667 141.44c17.450667 30.08 29.397333 50.602667 40.362666 65.834667 10.538667 14.634667 18.688 22.229333 27.477334 27.306666 8.789333 5.034667 19.456 8.32 37.461333 10.069334 18.688 1.834667 42.538667 1.877333 77.354667 1.877333h165.290666c34.816 0 58.666667 0 77.354667-1.877333 18.005333-1.749333 28.672-5.034667 37.461333-10.069334 8.789333-5.077333 16.938667-12.672 27.52-27.306666 10.922667-15.232 22.869333-35.754667 40.32-65.834667l82.090667-141.44c17.493333-30.208 29.44-50.901333 37.248-68.010667 7.466667-16.469333 10.026667-27.349333 10.026667-37.461333z m64 0c0 22.442667-6.101333 42.666667-15.786667 64-9.386667 20.650667-23.253333 44.501333-40.106667 73.6l-82.090666 141.44c-16.853333 29.013333-30.592 52.778667-43.818667 71.125333-13.653333 18.944-28.117333 34.218667-47.488 45.354667-19.413333 11.178667-39.893333 16.042667-63.146667 18.346667-11.264 1.066667-23.765333 1.621333-37.632 1.877333l-45.909333 0.256h-165.376c-33.536 0-61.013333 0.042667-83.541333-2.133333-23.253333-2.304-43.733333-7.168-63.146667-18.346667-19.413333-11.136-33.877333-26.453333-47.488-45.354667-13.226667-18.346667-26.965333-42.112-43.818667-71.125333l-82.048-141.44c-16.896-29.098667-30.72-52.906667-40.106666-73.6-9.728-21.333333-15.829333-41.557333-15.829334-64s6.101333-42.666667 15.786667-64c9.386667-20.650667 23.253333-44.501333 40.106667-73.6L191.36 232.96c16.853333-29.013333 30.592-52.778667 43.818667-71.125333 13.653333-18.944 28.074667-34.218667 47.488-45.397334 19.413333-11.136 39.893333-16 63.146666-18.261333 22.528-2.218667 50.005333-2.176 83.584-2.176h165.290667c33.578667 0 61.056-0.042667 83.626667 2.133333 23.210667 2.304 43.690667 7.168 63.104 18.346667 19.370667 11.136 33.877333 26.453333 47.488 45.354667 13.226667 18.346667 26.965333 42.112 43.818666 71.125333l82.090667 141.44c16.853333 29.098667 30.72 52.906667 40.106667 73.6 9.685333 21.333333 15.786667 41.557333 15.786666 64z"
+              fill="#a333ff"
+            ></path>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </body>
+</html>
