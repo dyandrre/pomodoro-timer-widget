@@ -9,6 +9,12 @@ button {
   border: 0;
   cursor: pointer;
   background-color: transparent;
+  color: inherit;
+}
+
+html,
+body {
+  background-color: transparent;
 }
 
 body {
@@ -18,6 +24,20 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
+  color: #a333ff;
+}
+
+input {
+  color: inherit;
+  background: none;
+  border: 2px solid #a333ff;
+  padding: 4px 8px;
+  border-radius: 16px;
+  outline: none;
+}
+
+label {
+  font-size: 14px;
 }
 
 .pomodoro-timer {
@@ -32,6 +52,14 @@ body {
   justify-content: center;
   position: relative;
   gap: 24px;
+  padding: 24px;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .timer {
@@ -82,4 +110,19 @@ body {
   position: absolute;
   right: 24px;
   top: 24px;
+}
+
+.form-footer {
+  margin-top: 8px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.form-footer button {
+  width: 50%;
+  border: 2px solid #a333ff;
+  border-radius: 16px;
+  padding: 4px;
 }

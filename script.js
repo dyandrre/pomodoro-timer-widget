@@ -2,7 +2,11 @@ const playButton = document.querySelector(".play-button");
 const pauseButton = document.querySelector(".pause-button");
 const skipButton = document.querySelector(".skip-button");
 const restartButton = document.querySelector(".restart-button");
+const settingsButton = document.querySelector(".settings-button");
 const timerLabel = document.querySelector(".timer");
+const controlsButtons = document.querySelector(".controls");
+const settingsForm = document.forms.settingsForm;
+const cancelFormButton = document.querySelector("#cancel-button");
 
 const timeToCount = {
   workTime: 25 * 1000 * 60,
@@ -21,7 +25,7 @@ function updateTimerCycle({ workTime, restTime, longRestTime, repetition }) {
   return timerCycle;
 }
 
-const timerCycle = updateTimerCycle(timeToCount);
+let timerCycle = updateTimerCycle(timeToCount);
 let currentTimerType = 0;
 let pausedRemainingMs = null;
 let intervalId = null;
@@ -113,4 +117,37 @@ restartButton.addEventListener("click", () => {
 
   timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
   setButtonsState(false);
+});
+
+settingsButton.addEventListener("click", () => {
+  controlsButtons.classList.toggle("hide");
+  timerLabel.classList.toggle("hide");
+  settingsForm.classList.toggle("hide");
+  settingsButton.classList.toggle("hide");
+});
+
+settingsForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const data = new FormData(settingsForm);
+  const dataTime = Object.fromEntries(data.entries());
+
+  timeToCount.workTime = dataTime.workTime * 60 * 1000;
+  timeToCount.restTime = dataTime.restTime * 60 * 1000;
+  timeToCount.longRestTime = dataTime.longRestTime * 60 * 1000;
+  timeToCount.repetition = Number(dataTime.repetition);
+
+  timerCycle = updateTimerCycle(timeToCount);
+  timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
+
+  controlsButtons.classList.toggle("hide");
+  timerLabel.classList.toggle("hide");
+  settingsForm.classList.toggle("hide");
+  settingsButton.classList.toggle("hide");
+});
+
+cancelFormButton.addEventListener("click", () => {
+  controlsButtons.classList.toggle("hide");
+  timerLabel.classList.toggle("hide");
+  settingsForm.classList.toggle("hide");
+  settingsButton.classList.toggle("hide");
 });
