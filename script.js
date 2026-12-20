@@ -163,14 +163,12 @@ settingsForm.addEventListener("submit", (e) => {
   settingsForm.classList.toggle("hide");
   settingsButton.classList.toggle("hide");
 
-  if (isRunning) {
-    stopInterval();
-    isRunning = false;
-    pausedRemainingMs = null;
+  stopInterval();
+  isRunning = false;
+  pausedRemainingMs = null;
 
-    timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
-    setButtonsState(false);
-  }
+  timerLabel.textContent = formatTimer(timerCycle[currentTimerType]);
+  setButtonsState(false);
 });
 
 cancelFormButton.addEventListener("click", () => {
